@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>注意力管理 · 苹果风格</title>
+    <style>
+      :root {
+        --bg: #f5f5f7;
+        --card: rgba(255, 255, 255, 0.9);
+        --shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+        --accent: #0071e3;
+        --text: #1d1d1f;
+        --subtext: #6e6e73;
+        --glass: rgba(255, 255, 255, 0.6);
+      }
+
+      * {
+        box-sizing: border-box;
+        font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 10% 20%, #e8f0ff, #fdf7ff, var(--bg));
+        color: var(--text);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px clamp(24px, 6vw, 80px) 10px;
+      }
+
+      header h1 {
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        margin: 0;
+      }
+
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        margin-left: 24px;
+        font-size: 0.95rem;
+        opacity: 0.75;
+      }
+
+      .hero {
+        padding: 0 clamp(24px, 6vw, 80px) 40px;
+      }
+
+      .hero-card {
+        background: linear-gradient(145deg, #141e30, #243b55);
+        border-radius: 34px;
+        padding: clamp(24px, 6vw, 48px);
+        color: #fff;
+        box-shadow: var(--shadow);
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero-card h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        margin: 0;
+      }
+
+      .hero-card button {
+        width: fit-content;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 32px;
+        background: rgba(255, 255, 255, 0.15);
+        color: #fff;
+        font-size: 1rem;
+        cursor: pointer;
+        backdrop-filter: blur(8px);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+
+      .hero-card button:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      main {
+        padding: 40px clamp(24px, 6vw, 80px) 80px;
+        display: grid;
+        gap: 32px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(12px);
+      }
+
+      .card h3 {
+        margin-top: 0;
+        font-size: 1.3rem;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(0, 113, 227, 0.12);
+        color: var(--accent);
+        font-size: 0.85rem;
+      }
+
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .timeline-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .timeline-item span {
+        font-weight: 600;
+        width: 90px;
+      }
+
+      .progress {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      .progress .bar {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #34c759, #0a84ff);
+        width: 42%;
+      }
+
+      .habit-steps {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .habit-steps label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: var(--subtext);
+      }
+
+      .reflection textarea {
+        width: 100%;
+        border: none;
+        border-radius: 20px;
+        padding: 16px;
+        font-size: 0.95rem;
+        resize: vertical;
+        min-height: 120px;
+        background: rgba(0, 0, 0, 0.04);
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px 20px 80px;
+        color: var(--subtext);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 640px) {
+        header {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        nav a {
+          margin-left: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Focus Lab</h1>
+      <nav>
+        <a href="#overview">概览</a>
+        <a href="#dark-habit">暗习惯</a>
+        <a href="#anti-instinct">反本能</a>
+        <a href="#reflection">反思</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="overview">
+      <div class="hero-card">
+        <p class="tag">
+          <span>今日主题</span>
+          <strong>轻量深潜·40 分钟</strong>
+        </p>
+        <h2>像苹果出品的 App 一样，认真对待每一次注意力。</h2>
+        <p>
+          结合《暗习惯》的“暗室养成”和《反本能》的“暂停力”，这张桌面帮你看见触发点、守住节奏，并抓回注意力主导权。
+        </p>
+        <button id="start-session">开始聚焦</button>
+      </div>
+    </section>
+
+    <main>
+      <div class="grid">
+        <article class="card">
+          <h3>今日焦点</h3>
+          <p>完成“阅读笔记 + 思维导图”组合练习。</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span>08:00</span>
+              <div class="progress"><div class="bar" id="progress-bar"></div></div>
+            </div>
+            <div class="timeline-item">
+              <span>11:00</span>
+              <p>切换到轻量任务，避免注意力燃尽。</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="dark-habit">
+          <h3>暗习惯实验室</h3>
+          <p>围绕《暗习惯》每次只调整 1% 的环境。</p>
+          <div class="habit-steps">
+            <label>
+              <input type="checkbox" />
+              清理桌面上与任务无关的物品
+            </label>
+            <label>
+              <input type="checkbox" />
+              打开环境音或白噪音
+            </label>
+            <label>
+              <input type="checkbox" />
+              关闭社交软件 40 分钟
+            </label>
+          </div>
+        </article>
+
+        <article class="card" id="anti-instinct">
+          <h3>反本能训练营</h3>
+          <p>遇到分心冲动时执行 P.B.A（三步走）。</p>
+          <ol>
+            <li>Pause 暂停 10 秒，感受身体信号。</li>
+            <li>Breathe 做 4-4-4 呼吸，缓冲情绪。</li>
+            <li>Act 重新决定是回到任务还是调整策略。</li>
+          </ol>
+        </article>
+      </div>
+
+      <article class="card reflection" id="reflection">
+        <h3>触发—感受—应对记录</h3>
+        <textarea placeholder="例：刷短视频的冲动来自于无聊 → 感到坐立不安 → 我选择站起来喝水后再坐回去。"></textarea>
+      </article>
+    </main>
+
+    <footer>灵感来自《暗习惯》《反本能》，版本 0.1</footer>
+
+    <script>
+      // 简易监控：记录每次用户点击和输入，便于排查使用行为
+      const logger = (message) => {
+        console.info(`[FocusLab] ${message}`);
+      };
+
+      const startButton = document.getElementById("start-session");
+      const progressBar = document.getElementById("progress-bar");
+      let progress = 42;
+
+      startButton.addEventListener("click", () => {
+        logger("用户开始了聚焦会话");
+        startButton.textContent = "聚焦中 · 40:00";
+        startCountdown(40 * 60);
+      });
+
+      function startCountdown(seconds) {
+        let remaining = seconds;
+        const timer = setInterval(() => {
+          remaining--;
+          if (remaining <= 0) {
+            clearInterval(timer);
+            startButton.textContent = "完成一轮，继续？";
+            logger("聚焦倒计时结束");
+            updateProgress(100);
+          }
+        }, 1000);
+      }
+
+      function updateProgress(value) {
+        progress = value;
+        progressBar.style.width = `${progress}%`;
+      }
+    </script>
+  </body>
+</html>
+
