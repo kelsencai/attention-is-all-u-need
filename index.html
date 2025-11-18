@@ -185,6 +185,105 @@
         font-size: 0.85rem;
       }
 
+      .kids-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 250, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      .kids-grid {
+        display: grid;
+        grid-template-columns: minmax(200px, 1fr) 1.4fr;
+        gap: 24px;
+      }
+
+      .kids-steps {
+        display: grid;
+        gap: 12px;
+        font-size: 0.95rem;
+      }
+
+      .kids-steps strong {
+        font-size: 1.05rem;
+      }
+
+      .game-panel {
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 24px;
+        padding: 20px;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+        display: grid;
+        gap: 12px;
+      }
+
+      .game-info {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 600;
+      }
+
+      .game-panel button {
+        border: none;
+        border-radius: 16px;
+        padding: 12px 20px;
+        background: linear-gradient(120deg, #ff8ec7, #ffb347);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+      }
+
+      .game-panel button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .game-panel button:not(:disabled):hover {
+        transform: translateY(-2px);
+      }
+
+      .game-field {
+        position: relative;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.04);
+        height: 220px;
+        overflow: hidden;
+      }
+
+      .star {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        background: radial-gradient(circle, #fff1a8, #ffba08);
+        border-radius: 50%;
+        box-shadow: 0 12px 25px rgba(255, 186, 8, 0.4);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #d46b08;
+      }
+
+      .star.hidden {
+        display: none;
+      }
+
+      .reward-row {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .reward-row input {
+        width: 100%;
+        border: none;
+        border-radius: 16px;
+        padding: 12px 16px;
+        background: rgba(0, 0, 0, 0.04);
+        font-size: 0.95rem;
+      }
+
       @media (max-width: 640px) {
         header {
           flex-direction: column;
@@ -204,6 +303,7 @@
         <a href="#overview">概览</a>
         <a href="#dark-habit">暗习惯</a>
         <a href="#anti-instinct">反本能</a>
+        <a href="#kids">儿童</a>
         <a href="#reflection">反思</a>
       </nav>
     </header>
@@ -269,13 +369,49 @@
         </article>
       </div>
 
+      <article class="card kids-card" id="kids">
+        <h3>儿童专注萌芽舱</h3>
+        <p>适合 6-12 岁儿童的 5 分钟注意力热身：设定任务 → 感受身体 → 玩“星星捕手”小游戏 → 获得即时奖励。</p>
+        <div class="kids-grid">
+          <div class="kids-steps">
+            <div>
+              <strong>1. 今天要完成</strong>
+              <p>例：完成数学练习 2 页 / 朗读英语 5 分钟。</p>
+            </div>
+            <div>
+              <strong>2. 小身体检查</strong>
+              <p>请孩子描述“我现在的精力像 XX（风、山、棉花糖）”。</p>
+            </div>
+            <div>
+              <strong>3. 用星星训练暂停力</strong>
+              <p>倒计时内只盯住一件事：快速找到并点击星星。</p>
+            </div>
+          </div>
+          <div class="game-panel">
+            <div class="game-info">
+              <span>剩余时间：<span id="game-timer">120</span>s</span>
+              <span>捕获：<span id="game-score">0</span> 颗星</span>
+            </div>
+            <button id="start-game">开始星星捕手</button>
+            <div class="game-field" id="game-field">
+              <div class="star hidden" id="star">★</div>
+            </div>
+            <p class="game-tip">家长提示：“看到星星就轻点一下，错过也没关系，继续找下一颗”。</p>
+          </div>
+        </div>
+        <div class="reward-row">
+          <input type="text" placeholder="今日感受：我觉得…" />
+          <input type="text" placeholder="完成奖励：可以…" />
+        </div>
+      </article>
+
       <article class="card reflection" id="reflection">
         <h3>触发—感受—应对记录</h3>
         <textarea placeholder="例：刷短视频的冲动来自于无聊 → 感到坐立不安 → 我选择站起来喝水后再坐回去。"></textarea>
       </article>
     </main>
 
-    <footer>灵感来自《暗习惯》《反本能》，版本 0.1</footer>
+    <footer>灵感来自《暗习惯》《反本能》，版本 0.2</footer>
 
     <script>
       // 简易监控：记录每次用户点击和输入，便于排查使用行为
@@ -285,7 +421,16 @@
 
       const startButton = document.getElementById("start-session");
       const progressBar = document.getElementById("progress-bar");
+      const startGameBtn = document.getElementById("start-game");
+      const star = document.getElementById("star");
+      const gameField = document.getElementById("game-field");
+      const scoreEl = document.getElementById("game-score");
+      const timerEl = document.getElementById("game-timer");
       let progress = 42;
+      let gameTimer = null;
+      let countdownInterval = null;
+      let score = 0;
+      const GAME_DURATION = 120;
 
       startButton.addEventListener("click", () => {
         logger("用户开始了聚焦会话");
@@ -310,7 +455,65 @@
         progress = value;
         progressBar.style.width = `${progress}%`;
       }
+
+      if (startGameBtn) {
+        startGameBtn.addEventListener("click", () => {
+          logger("儿童星星捕手开始");
+          startKidsGame();
+        });
+
+        star.addEventListener("click", () => {
+          if (star.classList.contains("hidden")) return;
+          score += 1;
+          scoreEl.textContent = score;
+          logger(`捕获第 ${score} 颗星`);
+          moveStar();
+        });
+      }
+
+      function startKidsGame() {
+        resetKidsGame();
+        startGameBtn.disabled = true;
+        moveStar();
+        let remaining = GAME_DURATION;
+        timerEl.textContent = remaining;
+        countdownInterval = setInterval(() => {
+          remaining -= 1;
+          timerEl.textContent = remaining;
+          if (remaining <= 0) {
+            stopKidsGame();
+          }
+        }, 1000);
+      }
+
+      function moveStar() {
+        star.classList.remove("hidden");
+        const fieldRect = gameField.getBoundingClientRect();
+        const size = 46;
+        const maxX = fieldRect.width - size;
+        const maxY = fieldRect.height - size;
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+        star.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      function stopKidsGame() {
+        star.classList.add("hidden");
+        startGameBtn.disabled = false;
+        startGameBtn.textContent = "再来一轮";
+        clearInterval(countdownInterval);
+        logger("儿童星星捕手结束");
+      }
+
+      function resetKidsGame() {
+        score = 0;
+        scoreEl.textContent = score;
+        startGameBtn.textContent = "星星捕手进行中";
+        star.classList.add("hidden");
+        clearInterval(countdownInterval);
+      }
     </script>
   </body>
 </html>
+
 
